@@ -68,7 +68,7 @@ export function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-4">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-4">
             Let's Create <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">Together</span>
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
@@ -76,7 +76,7 @@ export function Contact() {
           </p>
         </motion.div>
 
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {/* Contact Info */}
           <motion.div
             className="space-y-6"
@@ -149,50 +149,67 @@ export function Contact() {
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 {/* Name */}
                 <div>
+                  <label htmlFor="contact-name" className="block text-sm font-medium text-gray-400 mb-2">
+                    Your Name <span aria-hidden="true" className="text-red-400">*</span>
+                  </label>
                   <input
                     id="contact-name"
                     name="name"
                     type="text"
-                    placeholder="Your Name"
+                    placeholder="e.g. Ravi Kumar"
                     value={form.name}
                     onChange={handleChange}
+                    aria-required="true"
+                    aria-describedby={errors.name ? "contact-name-error" : undefined}
                     className={inputClass("name")}
                   />
                   {errors.name && (
                     <motion.p
+                      id="contact-name-error"
+                      role="alert"
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="mt-1.5 text-sm text-red-400 flex items-center gap-1"
                     >
-                      <AlertCircle size={14} /> {errors.name}
+                      <AlertCircle size={14} aria-hidden="true" /> {errors.name}
                     </motion.p>
                   )}
                 </div>
 
                 {/* Email */}
                 <div>
+                  <label htmlFor="contact-email" className="block text-sm font-medium text-gray-400 mb-2">
+                    Email Address <span aria-hidden="true" className="text-red-400">*</span>
+                  </label>
                   <input
                     id="contact-email"
                     name="email"
                     type="email"
-                    placeholder="Your Email"
+                    placeholder="e.g. ravi@example.com"
                     value={form.email}
                     onChange={handleChange}
+                    aria-required="true"
+                    aria-describedby={errors.email ? "contact-email-error" : undefined}
                     className={inputClass("email")}
                   />
                   {errors.email && (
                     <motion.p
+                      id="contact-email-error"
+                      role="alert"
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="mt-1.5 text-sm text-red-400 flex items-center gap-1"
                     >
-                      <AlertCircle size={14} /> {errors.email}
+                      <AlertCircle size={14} aria-hidden="true" /> {errors.email}
                     </motion.p>
                   )}
                 </div>
 
                 {/* Service */}
                 <div>
+                  <label htmlFor="contact-service" className="block text-sm font-medium text-gray-400 mb-2">
+                    Service (optional)
+                  </label>
                   <select
                     id="contact-service"
                     name="service"
@@ -211,6 +228,9 @@ export function Contact() {
 
                 {/* Message */}
                 <div>
+                  <label htmlFor="contact-message" className="block text-sm font-medium text-gray-400 mb-2">
+                    Message <span aria-hidden="true" className="text-red-400">*</span>
+                  </label>
                   <textarea
                     id="contact-message"
                     name="message"
@@ -218,15 +238,19 @@ export function Contact() {
                     placeholder="Tell us about your project…"
                     value={form.message}
                     onChange={handleChange}
+                    aria-required="true"
+                    aria-describedby={errors.message ? "contact-message-error" : undefined}
                     className={`${inputClass("message")} resize-none`}
                   />
                   {errors.message && (
                     <motion.p
+                      id="contact-message-error"
+                      role="alert"
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="mt-1.5 text-sm text-red-400 flex items-center gap-1"
                     >
-                      <AlertCircle size={14} /> {errors.message}
+                      <AlertCircle size={14} aria-hidden="true" /> {errors.message}
                     </motion.p>
                   )}
                 </div>

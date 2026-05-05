@@ -8,9 +8,9 @@ export function Footer() {
       <div className="absolute inset-0 bg-gradient-to-t from-purple-900/10 to-transparent" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
-          {/* Brand */}
-          <div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+          {/* Brand — full width on mobile */}
+          <div className="sm:col-span-2 md:col-span-1">
             <h3 className="text-2xl font-bold text-white mb-4">
               Reel<span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">Rise</span>
             </h3>
@@ -44,24 +44,25 @@ export function Footer() {
           {/* Social */}
           <div>
             <h4 className="font-semibold text-white mb-4">Follow Us</h4>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3">
               {[
-                { Icon: Facebook, href: "#" },
-                { Icon: Instagram, href: "https://www.instagram.com/reel_risemedia?utm_source=qr&igsh=MTExOTI4d3d3cmg3OQ%3D%3D" },
-                { Icon: Twitter, href: "#" },
-                { Icon: Linkedin, href: "#" },
-                { Icon: Youtube, href: "#" },
-              ].map(({ Icon, href }, index) => (
+                { Icon: Facebook,  href: "#",  label: "Follow ReelRise Media on Facebook" },
+                { Icon: Instagram, href: "https://www.instagram.com/reel_risemedia?utm_source=qr&igsh=MTExOTI4d3d3cmg3OQ%3D%3D", label: "Follow ReelRise Media on Instagram" },
+                { Icon: Twitter,   href: "#",  label: "Follow ReelRise Media on Twitter / X" },
+                { Icon: Linkedin,  href: "#",  label: "Connect with ReelRise Media on LinkedIn" },
+                { Icon: Youtube,   href: "#",  label: "Subscribe to ReelRise Media on YouTube" },
+              ].map(({ Icon, href, label }, index) => (
                 <motion.a
                   key={index}
                   href={href}
+                  aria-label={label}
                   target={href !== "#" ? "_blank" : undefined}
                   rel={href !== "#" ? "noopener noreferrer" : undefined}
                   className="w-10 h-10 bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-600/20 transition-colors"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Icon size={18} />
+                  <Icon size={18} aria-hidden="true" />
                 </motion.a>
               ))}
             </div>

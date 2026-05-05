@@ -61,17 +61,17 @@ export function Portfolio() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
             Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">Work</span>
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
             Discover projects that showcase our creative excellence
           </p>
         </motion.div>
 
         {/* Filter Tabs */}
         <motion.div
-          className="flex flex-wrap justify-center gap-3 mb-12"
+          className="flex overflow-x-auto pb-2 md:flex-wrap md:overflow-visible justify-start md:justify-center gap-3 mb-12 px-1 scrollbar-hide"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -120,7 +120,7 @@ export function Portfolio() {
                 whileHover={{ scale: 1.02 }}
               >
                 <motion.div
-                  className="relative h-80 overflow-hidden"
+                  className="relative h-56 sm:h-72 md:h-80 overflow-hidden"
                   whileHover={{ scale: 1.08 }}
                   transition={{ duration: 0.5 }}
                 >
@@ -189,13 +189,13 @@ export function Portfolio() {
                 alt={projects[lightboxIndex].title}
                 className="w-full max-h-[60vh] object-cover"
               />
-              <div className="p-6 flex items-start justify-between">
-                <div>
+              <div className="p-4 md:p-6 flex flex-col sm:flex-row items-start justify-between gap-4">
+                <div className="flex-1 min-w-0">
                   <span className="text-purple-400 text-sm font-semibold">{projects[lightboxIndex].category}</span>
-                  <h3 className="text-2xl font-bold text-white mt-1">{projects[lightboxIndex].title}</h3>
-                  <p className="text-gray-400 mt-2">{projects[lightboxIndex].description}</p>
+                  <h3 className="text-xl md:text-2xl font-bold text-white mt-1">{projects[lightboxIndex].title}</h3>
+                  <p className="text-gray-400 mt-2 text-sm md:text-base">{projects[lightboxIndex].description}</p>
                 </div>
-                <div className="flex gap-3 ml-4 flex-shrink-0">
+                <div className="flex gap-3 flex-shrink-0 w-full sm:w-auto">
                   <motion.button
                     className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg text-sm"
                     whileHover={{ scale: 1.05 }}

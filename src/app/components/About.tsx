@@ -48,10 +48,10 @@ export function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-6">
             About <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">ReelRise Media</span>
           </h2>
-          <p className="text-2xl md:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-400 mb-4">
+          <p className="text-xl md:text-2xl lg:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-400 mb-4">
             Visuals That Speak Loud. Impact That Lasts.
           </p>
         </motion.div>
@@ -82,10 +82,10 @@ export function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <h3 className="text-3xl md:text-4xl font-bold text-white mb-8 text-center">
+          <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-8 text-center">
             Our Core Expertise
           </h3>
-          <div className="max-w-4xl mx-auto bg-gradient-to-br from-purple-600/10 to-pink-600/10 backdrop-blur-sm border border-white/10 rounded-2xl p-8 md:p-12">
+          <div className="max-w-4xl mx-auto bg-gradient-to-br from-purple-600/10 to-pink-600/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-12">
             <p className="text-gray-300 mb-8">
               We offer a full suite of services designed to take your brand from concept to conversion:
             </p>
@@ -139,10 +139,10 @@ export function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <h3 className="text-3xl md:text-4xl font-bold text-white mb-12 text-center">
+          <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-12 text-center">
             Why Choose Us?
           </h3>
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {features.map((feature, index) => (
               <motion.div
                 key={index}
@@ -177,12 +177,12 @@ export function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          <div className="max-w-3xl mx-auto bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-sm border border-white/20 rounded-2xl p-12">
-            <Rocket className="w-16 h-16 text-purple-400 mx-auto mb-6" />
-            <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          <div className="max-w-3xl mx-auto bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-sm border border-white/20 rounded-2xl p-6 md:p-12">
+            <Rocket className="w-12 h-12 md:w-16 md:h-16 text-purple-400 mx-auto mb-6" />
+            <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4">
               Let's Create Impact Together
             </h3>
-            <p className="text-xl text-gray-300 mb-8">
+            <p className="text-base md:text-xl text-gray-300 mb-8">
               Ready to rise above the noise? Let's collaborate to build a brand that resonates.
             </p>
             <motion.a

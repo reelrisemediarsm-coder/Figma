@@ -62,7 +62,7 @@ export function Stats() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
             Results That <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">Speak</span>
           </h2>
           <p className="text-gray-400">Numbers that prove our impact</p>
@@ -81,7 +81,7 @@ export function Stats() {
               style={{ transformStyle: "preserve-3d" }}
             >
               <motion.div
-                className="bg-gradient-to-br from-purple-600/20 to-pink-600/20 backdrop-blur-sm border border-white/10 rounded-2xl p-8 relative overflow-hidden group cursor-default"
+                className="bg-gradient-to-br from-purple-600/20 to-pink-600/20 backdrop-blur-sm border border-white/10 rounded-2xl p-5 md:p-8 relative overflow-hidden group cursor-default"
                 whileHover={{ boxShadow: "0 20px 40px rgba(168,85,247,0.25)" }}
               >
                 {/* Shimmer on hover */}
@@ -91,7 +91,7 @@ export function Stats() {
                   }}
                 />
                 <div className="text-3xl mb-3">{stat.icon}</div>
-                <div className="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-2">
+                <div className="text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-2">
                   <AnimatedNumber value={stat.value} suffix={stat.suffix} triggered={isInView} />
                 </div>
                 <div className="text-gray-400 text-sm">{stat.label}</div>

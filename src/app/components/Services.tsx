@@ -51,15 +51,15 @@ export function Services() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
             Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">Services</span>
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
             Comprehensive solutions to elevate your brand in the digital world
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
           {services.map((service, index) => (
             <motion.div
               key={index}
@@ -72,7 +72,7 @@ export function Services() {
               onHoverEnd={() => setHoveredIndex(null)}
             >
               <motion.div
-                className="relative h-full bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 overflow-hidden"
+                className="relative h-full bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-8 overflow-hidden"
                 animate={{
                   rotateY: hoveredIndex === index ? 5 : 0,
                   rotateX: hoveredIndex === index ? 5 : 0,

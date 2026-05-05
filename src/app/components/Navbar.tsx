@@ -6,8 +6,9 @@ const navItems = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Stats", href: "#stats" },
   { label: "Portfolio", href: "#portfolio" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -66,13 +67,14 @@ export function Navbar() {
         </motion.button>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
           {navItems.map(({ label, href }) => {
             const isActive = activeSection === href.slice(1);
             return (
               <motion.button
                 key={href}
                 onClick={() => scrollTo(href)}
+                aria-current={isActive ? "page" : undefined}
                 className="relative px-4 py-2 text-sm font-medium rounded-full transition-colors"
                 style={{ color: isActive ? "#fff" : "rgba(156,163,175,1)" }}
                 whileHover={{ color: "#fff" }}
@@ -104,9 +106,11 @@ export function Navbar() {
         <motion.button
           className="md:hidden text-white"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
           whileTap={{ scale: 0.9 }}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
         </motion.button>
       </div>
 
@@ -120,7 +124,7 @@ export function Navbar() {
             transition={{ duration: 0.3 }}
             className="md:hidden overflow-hidden bg-slate-900/95 backdrop-blur-lg border-t border-white/10"
           >
-            <nav className="flex flex-col px-6 py-4 gap-2">
+            <nav className="flex flex-col px-6 py-4 gap-2" aria-label="Mobile navigation">
               {navItems.map(({ label, href }) => (
                 <motion.button
                   key={href}
